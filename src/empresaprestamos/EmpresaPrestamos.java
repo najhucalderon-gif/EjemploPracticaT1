@@ -75,12 +75,32 @@ public class EmpresaPrestamos {
         System.out.println("Listando los usuarios");
         us.listar();
         
-        Prestamo p1 = new Prestamo();
-        // Supongamos que eliges el primer equipo y el primer usuario de tus controladores
-        p1.setEquipo(eq.stds.get(0)); 
-        p1.setUsuario(us.stds.get(0));
+        // --- Lógica para realizar un préstamo ---
+        System.out.println("\n--- REGISTRO DE NUEVO PRÉSTAMO ---");
+        System.out.println("Ingrese el nombre del equipo a prestar:");
+        String nombreEq = sc.nextLine();
+        Equipos equipoEncontrado = eq.buscarPorNombre(nombreEq);
 
-        p1.registrarPrestamo();
+        System.out.println("Ingrese el documento del usuario:");
+        String docUs = sc.nextLine();
+        Usuario usuarioEncontrado = us.buscarPorDocumento(docUs);
+
+        if (equipoEncontrado != null && usuarioEncontrado != null) {
+            // Creamos la instancia de Prestamo
+            Prestamo p = new Prestamo();
+    
+            // Asociamos los objetos encontrados
+            p.setEquipo(equipoEncontrado);
+            p.setUsuario(usuarioEncontrado);
+    
+            // Ejecutamos la lógica que programamos antes
+            p.registrarPrestamo();
+    
+            // Mostramos cómo quedó el equipo
+            equipoEncontrado.verDatos();
+            } else {
+            System.out.println("Error: Equipo o Usuario no encontrados.");
+        }
         
     }
     
