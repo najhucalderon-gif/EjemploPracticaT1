@@ -20,6 +20,7 @@ public class EmpresaPrestamos {
          Scanner sc = new Scanner(System.in);
         String rpta="s";
         ControladorEquipos eq = new ControladorEquipos();
+        ControladorUsuarios us = new ControladorUsuarios();
         while(rpta.equals("s"))
         {
             Equipos equi = new Equipos();
@@ -47,12 +48,31 @@ public class EmpresaPrestamos {
             equi.verDatos();
             eq.agregar(equi);
             sc.nextLine();
-            System.out.println("Desea agregar otro estudiante: s/n");
+            System.out.println("Desea agregar otro equipo: s/n");
             rpta=sc.nextLine();
         }   
         System.out.println("Listando los esquipos");
         eq.listar();
-                
+        rpta="s";
+        while(rpta.equals("s"))
+        {
+            Usuario usua = new Usuario();
+            System.out.println("Ingrese el nombre del usuario");
+            String n=sc.nextLine();
+            usua.setNombre(n);
+            System.out.println("Ingrese el documento");
+            String d=sc.nextLine();
+            usua.setDocumento(d);
+            System.out.println("Ingrese el telefono");
+            String t=sc.nextLine();
+            usua.setTelefono(t);
+            usua.verDatos();
+            us.agregar(usua);
+            System.out.println("Desea agregar otro usuario: s/n");
+            rpta=sc.nextLine();
+        }   
+        System.out.println("Listando los usuarios");
+        us.listar();        
     }
     
 }
