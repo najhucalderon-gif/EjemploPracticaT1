@@ -9,6 +9,7 @@ package empresaprestamos;
  * @author Usuario
  */
 public class Equipos {
+
     private String nombre;
     private String marca;
     private String modelo;

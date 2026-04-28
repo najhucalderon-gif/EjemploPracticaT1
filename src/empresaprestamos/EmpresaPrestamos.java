@@ -17,6 +17,7 @@ public class EmpresaPrestamos {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+
          Scanner sc = new Scanner(System.in);
         String rpta="s";
         ControladorEquipos eq = new ControladorEquipos();
