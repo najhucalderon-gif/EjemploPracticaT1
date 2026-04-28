@@ -73,7 +73,15 @@ public class EmpresaPrestamos {
             rpta=sc.nextLine();
         }   
         System.out.println("Listando los usuarios");
-        us.listar();        
+        us.listar();
+        
+        Prestamo p1 = new Prestamo();
+        // Supongamos que eliges el primer equipo y el primer usuario de tus controladores
+        p1.setEquipo(eq.stds.get(0)); 
+        p1.setUsuario(us.stds.get(0));
+
+        p1.registrarPrestamo();
+        
     }
     
 }
